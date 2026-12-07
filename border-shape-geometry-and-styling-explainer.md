@@ -11,10 +11,11 @@ When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or 
 To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area` or `border-gutter` are alternatives):
 
 ```css
-border-area-width: from-border | <length [0,∞]>{1,4}; /* initial: from-border */
+border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) | <length [0,∞]>{1,4}; /* initial: from-border */
 ```
 
 - Sets the layout width between `padding-box` and `border-box`, even when `border-style: none` or `border-width: 0`.
+- `from-border-shape` / `from-shape(<basic-shape>)` expand the border area on each side to enclose the shape's outer bounding box (including stroke width for single-shape `border-shape`). The shape resolves against `padding-box` to avoid cycling with `border-box` (`shape-outside` already resolves `<basic-shape>` geometry in layout).
 - When `border-shape: none`, `border-width` paints along the outer edge of the border area (also useful for `border-image` and `corner-shape`).
 - `half-border-box` is inset from `border-box` by half the painted `border-width` (a half-stroke inset), so single-shape strokes still sit flush inside `border-box`.
 - `border-width: 0` / `border-style: none` does not cancel `border-shape` (matching `border-radius`).
@@ -29,22 +30,19 @@ border-area-width: from-border | <length [0,∞]>{1,4}; /* initial: from-border 
 
 /* Speech bubble: tail stays inside border-box; content/abspos/scrollbars stay in padding-box */
 .bubble {
-  --tail: 20px;
   border: 2px solid black;
-  border-area-width: 0 0 var(--tail) 0;
+  border-area-width: from-border-shape;
   border-shape: shape(
     from 0% 0%, hline to 100%, vline to 100%,
-    hline to 60%, line to 50% calc(100% + var(--tail)), line to 40% 100%,
+    hline to 60%, line to 50% calc(100% + 20px), line to 40% 100%,
     hline to 0%, close
   ) padding-box;
 }
 ```
 
-**Future extension — `border-area-width: fit-shape`:** Leaves syntactic room to auto-size the border area from the shape's outer bounds later (useful for complex curves/`path()` or height-percentage protrusions). Deferred for now to avoid pulling 2D path-bounds/stroke-hull geometry and reference-box cycles into layout.
-
 ## 2. Overflow and hit-testing ([#14924](https://github.com/w3c/csswg-drafts/issues/14924)) *(both one-shape and two-shape)*
 
-`border-shape` stays non-layout-affecting ([#6997](https://github.com/w3c/csswg-drafts/issues/6997)). Anything extending outside `border-box` is ink overflow only and does not expand hit-testing (`shaped border edge ∩ border-box`). When authors want protruding tails or arrows to be hit-testable, scrollable, and non-overlapping, `border-area-width` brings them inside `border-box` with zero layout cycles and paint-only animations.
+`border-shape` stays non-layout-affecting by default ([#6997](https://github.com/w3c/csswg-drafts/issues/6997)). Anything extending outside `border-box` is ink overflow only and does not expand hit-testing (`shaped border edge ∩ border-box`). When authors want protruding tails or arrows to be hit-testable, scrollable, and non-overlapping, `border-area-width` (explicit lengths or `from-border-shape`) brings them inside `border-box`.
 
 ## 3. `background-clip` ([#14918](https://github.com/w3c/csswg-drafts/issues/14918), [#14943](https://github.com/w3c/csswg-drafts/issues/14943)) *(both one-shape and two-shape)*
 
