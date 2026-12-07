@@ -1,0 +1,122 @@
+# Modules Endgame: CSS and Other Resource Types
+
+Discussions around [`<link rel="stylesheet" import="...">`](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/ShadowDOM/explainer.md) ([whatwg/html#10673](https://github.com/whatwg/html/issues/10673)), `@import` in CSS modules ([WICG/webcomponents#759](https://github.com/WICG/webcomponents/issues/759#issuecomment-490685490)), import maps in CSS ([w3c/csswg-drafts#8297](https://github.com/w3c/csswg-drafts/issues/8297)), and `specifier:` ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)) all point to the same question: what's the endgame for modules across JS, HTML, and CSS?
+
+Here's a cohesive model:
+
+1. Classic CSS `@import` stays as today.
+2. CSS imports modules via a new `module` `<url-modifier>` (`url("..." module)`).
+3. Inside modules, `@import` only accepts `module`—never implicitly.
+4. HTML imports modules via the `import` attribute (`href`/`src` as fallback).
+5. Future module types (images, fonts, etc.) plug into the same `import` attribute and `module` modifier.
+
+| Surface | Module syntax | Classic / fallback | Expected type comes from |
+| :--- | :--- | :--- | :--- |
+| **JS** | `import x from "spec" with { type }` | `fetch(url)` / `<script src>` | `with { type }` (default: JS) |
+| **HTML** | `import="spec"` attribute | `href="..."` / `src="..."` | Element + `rel`/`as` (`<link rel="stylesheet">` → `css`, `<img>` → `image`) |
+| **CSS** | `url("spec" module)` / `src("spec" module)` | `url("...")` / `@import "..."` | CSS slot (`@import` → `css`, `<image>` → `image`, `@font-face` → `font`) |
+
+HTML and CSS slots already fix the expected module type, preserving the same security guarantee as JS `with { type }` without extra syntax.
+
+---
+
+## 1. CSS: `url("..." module)`
+
+Builds on [CSS Values 4/5 `<url-modifier>`](https://drafts.csswg.org/css-values-5/#request-url-modifiers) alongside `cross-origin()`, `integrity()`, and `referrer-policy()`:
+
+```css
+@import url("design-system/tokens" module) layer(tokens);
+@import url("./base.css" module);
+@import url("https://cdn.example/print.css" module integrity("sha384-...")) print;
+```
+
+- **One-way bridge:** Classic stylesheets can use `@import url("..." module)`. Inside CSS modules, classic `@import` stays disallowed as today—only `@import url("..." module)` works.
+- **Always explicit:** Unlike JS, `@import "foo.css"` is already valid classic CSS with different semantics (relative URL vs. bare specifier). Requiring `module` means a `.css` file never changes meaning based on how it was loaded. *(Existing property-level `url()` in CSS modules stays classic unless opted in.)*
+
+---
+
+## 2. CSSOM, cascade, and edge cases
+
+Mirrors constructed stylesheets and `<link rel="stylesheet" import="...">` (addressing [WICG/webcomponents#759](https://github.com/WICG/webcomponents/issues/759#issuecomment-490685490)). *(Note: the CSSOM and edge-case details below are initial direction and to be discussed in detail at a later stage.)*
+
+- **Shared sheet:** `@import url("base" module)`, `<link import="base">`, and JS `import` share one constructed `CSSStyleSheet` (`ownerNode`, `parentStyleSheet`, `ownerRule` are `null`). Classic `@import` keeps its 1:1 tree.
+- **Cascade:** Applies at the `@import` position; use `layer(...)` for fixed ordering regardless of import order.
+- **Cycles:** Allowed in the module graph (like JS); broken during cascade traversal by skipping active ancestors (like classic `@import`).
+- **`supports()` / `media`:** False `supports()` skips the fetch. Media-qualified imports stay in the graph; `CSSImportRule.media` is its own `MediaList` (not an alias of `styleSheet.media` as in classic `@import`), and both must match for rules to apply.
+- **Live mutation:** Mutating a CSS module (`insertRule`, `deleteRule`, `replace`/`replaceSync`, `disabled`, `media`) updates in place and invalidates all direct and transitive consumers (generalizing `adoptedStyleSheets` fan-out to a parent-sheet graph with cycle tracking). Per-rule `layer`/`media`/`supports` stay intact, and CORS module fetches ensure `origin-clean` CSSOM access.
+- **Imperative CSSOM:** Async `replace()` resolves `@import url("..." module)` (still ignoring classic `@import`). `replaceSync()` keeps stripping `@import`; `insertRule()` keeps throwing `SyntaxError` on constructed sheets (and stays async on classic sheets).
+
+---
+
+## 3. HTML: the `import` attribute
+
+[`<link rel="stylesheet" import="...">`](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/ShadowDOM/explainer.md) sets the pattern: one specifier per resource slot, with `href`/`src` as fallback in older browsers.
+
+```html
+<link rel="stylesheet" import="design-system/base" href="/fallback/base.css">
+<script type="module" import="my-app/entry" src="/fallback/entry.js"></script>
+<link rel="modulepreload" import="design-system/base" as="style">
+<link rel="modulepreload" import="brand/logo" as="image">
+<img import="brand/logo" src="/fallback/logo.webp" alt="Logo">
+```
+
+Non-subresource elements (`<a>`, `<iframe>`, `<form>`, `<link rel="preconnect">`) don't take `import`.
+
+---
+
+## 4. Other resource types (images, fonts, etc.)
+
+Even for immutable assets—just like `text` and `bytes` modules ([whatwg/html#9444](https://github.com/whatwg/html/issues/9444))—the module system gives you:
+
+- **Cache-busting & `scopes`:** Remap hashed asset URLs in one import map without invalidating external CSS ([fetch-maps](https://discourse.wicg.io/t/proposal-fetch-maps/4259)).
+- **Centralized `integrity`, CORS, and pinning:** One SRI table and document-scoped module map pinning.
+- **JS & future inline assets:** Static JS access without `fetch()` waterfalls, and automatic reuse if inline/bundled modules land later.
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "brand/theme": "/assets/v2/theme.css",
+      "brand/logo": "/assets/v2/logo.webp",
+      "brand/sans": "/assets/v2/brand-sans.woff2"
+    }
+  }
+</script>
+<link rel="stylesheet" import="brand/theme" href="/assets/v2/theme.css">
+<img import="brand/logo" src="/assets/v2/logo.webp" alt="Logo">
+```
+
+```css
+@import url("brand/theme" module) layer(brand);
+
+@font-face {
+  font-family: "BrandSans";
+  src: url("brand/sans" module), url("/assets/v2/brand-sans.woff2");
+}
+
+.badge {
+  background-image: url("/assets/v2/logo.webp");
+  background-image: url("brand/logo" module);
+}
+```
+
+- **Eager vs. lazy:** `@import url("..." module)` blocks the module graph; property-level `url("..." module)` (`background-image`, `@font-face`) resolves lazily on demand (use `<link rel="modulepreload">` to fetch eagerly).
+- **Orthogonal to producers:** How modules enter the `(URL, module type)` map (HTTP, future inline modules, bundles) is independent of how JS, HTML, and CSS consume them.
+
+---
+
+## Alternatives considered
+
+- **Implicit module `@import` (`<style type="module">`):** Context-dependent meaning for `@import "foo.css"`, no bridge from classic CSS, and doesn't cover property `url()`.
+- **`specifier:` URLs ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)):** Hard-fails in older browsers, leaks into non-module URLs (`<a>`, `<iframe>`, `fetch()`), and fits relative modules awkwardly (`specifier:./foo.css`?).
+- **`type="module"` + `nomodule` on `<link>`:** Repurposes MIME `type`, overloads `href`, needs duplicate fallback elements, and doesn't work on `<img>`.
+- **`@import-module` / `module()`:** Either stylesheet-only or duplicates `<url>`/`<src>` instead of reusing `<url-modifier>` once.
+
+---
+
+## Open questions
+
+- **`CSSImportRule` reflection:** How `cssText`/`href` serialize `url("foo" module)`, and whether to expose module mode or resolved URL.
+- **`@import` fallback:** Is `@supports` / HTML `<link import href>` enough, since `@import` lacks single-rule fallback?
+- **Responsive images:** Using an `import` (or `module`) descriptor inside `srcset`/`imagesrcset` (e.g., `srcset="logo-1x 1x import, /fallback/1x.webp 1x"`, where older browsers drop unknown descriptors for free fallback) vs. a parallel `importset` attribute.
+- **Ambiguous CSS `<url>` slots:** Picking expected module type for properties like `mask-image` or `filter` (image vs. SVG).
