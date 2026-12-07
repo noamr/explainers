@@ -74,3 +74,8 @@ Since `border-width` and `border-color` remain the source of truth for width and
 - **One-shape (stroke):** with `dasharray: auto`, `dashed` and `dotted` (and optionally `double`) use UA-defined patterns while 3D styles (`groove`/`ridge`/`inset`/`outset`) render as `solid`. An explicit `dasharray` overrides `dashed`/`dotted` (and dashes `solid`/`double`); `none` forces solid.
 
 **Naming / future extension (`border-stroke-*`):** We could name these `border-stroke-*` if we want to generalize them to regular borders (`border-shape: none`) later. Non-uniform 4-sided borders and `border-collapse` make regular borders hairy, so this should stay a deterministic future extension rather than UA-optional—or keep `border-shape-*` scoped strictly to `border-shape`.
+
+## Alternatives considered
+
+- **`border-shape-stroke-width` instead of `border-area-width`:** Leaves the box model untouched, but doesn't unlock `border-shape-bounds` / `shape-bounds(<basic-shape>)` to expand the layout border area around protruding shapes, creates two competing width properties for the same stroke, and doesn't generalize to borderless shapes, two-shape mode, or `border-image`.
+- **Expanding the background and hit-testing area without expanding layout (a new ink-overflow-ish mode):** Introduces too many undefined invariants—e.g. what `getBoundingClientRect()`, `background-origin`, and scrollable overflow should report when clickable painted regions live outside `border-box`, and how they avoid overlapping siblings. Expanding `border-box` explicitly via `border-area-width` keeps all of those invariants intact.
