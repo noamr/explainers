@@ -54,7 +54,7 @@
   <text x="464" y="123" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:600">abspos</text>
 
   <text x="420" y="224" text-anchor="middle" class="tiny">half-border-box = half stroke (1px inset)</text>
-  <text x="420" y="240" text-anchor="middle" class="tiny">fallback without border-shape: clean 2px box</text>
+  <text x="420" y="240" text-anchor="middle" class="tiny">border-width stays the painted stroke width</text>
 
   <!-- Panel 3: Speech bubble with from-border-shape -->
   <rect x="568" y="16" width="256" height="243" rx="8" class="card"/>

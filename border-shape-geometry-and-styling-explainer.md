@@ -8,7 +8,7 @@ Here is a proposal to solve them together.
 
 ![border-area-width diagrams showing regular box, wavy single-shape, and protruding speech-bubble tail](./images/border-shape-area-width.svg)
 
-When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or protrudes (like a speech-bubble tail), coupling layout space to `border-width` breaks down. Using `padding` instead misplaces abspos elements and scrollbars, while a stroke-width override gives a bad fallback in older browsers.
+When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or protrudes (like a speech-bubble tail), coupling layout space to `border-width` breaks down. Using `padding` instead misplaces abspos elements and scrollbars, while a `border-stroke-width` override can't automatically expand the layout border area from the shape (`from-border-shape` / `from-shape(...)`).
 
 To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area` or `border-gutter` are alternatives):
 
@@ -23,7 +23,7 @@ border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) |
 - `border-width: 0` / `border-style: none` does not cancel `border-shape` (matching `border-radius`).
 
 ```css
-/* Wavy cloud: 20px layout band, 2px stroke (clean 2px fallback in older browsers) */
+/* Wavy cloud: 20px layout band, 2px stroke */
 .cloud {
   border: 2px solid rebeccapurple;
   border-area-width: 20px;
