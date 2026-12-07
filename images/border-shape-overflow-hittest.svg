@@ -46,7 +46,7 @@
 
   <!-- Right Panel: With border-area-width -->
   <rect x="430" y="16" width="394" height="228" rx="8" class="card"/>
-  <text x="627" y="38" text-anchor="middle" class="title">Opt-in: border-area-width: from-border-shape</text>
+  <text x="627" y="38" text-anchor="middle" class="title">Opt-in: border-area-width: border-shape-bounds</text>
   <text x="627" y="54" text-anchor="middle" class="sub">Tail lives inside border-box (layout + hit-testing)</text>
 
   <!-- Expanded border-box -->

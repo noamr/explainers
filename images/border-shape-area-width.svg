@@ -56,10 +56,10 @@
   <text x="420" y="224" text-anchor="middle" class="tiny">half-border-box = half stroke (1px inset)</text>
   <text x="420" y="240" text-anchor="middle" class="tiny">border-width stays the painted stroke width</text>
 
-  <!-- Panel 3: Speech bubble with from-border-shape -->
+  <!-- Panel 3: Speech bubble with border-shape-bounds -->
   <rect x="568" y="16" width="256" height="243" rx="8" class="card"/>
   <text x="696" y="38" text-anchor="middle" class="title">3. Protruding tail</text>
-  <text x="696" y="54" text-anchor="middle" class="code">border-area-width: from-border-shape</text>
+  <text x="696" y="54" text-anchor="middle" class="code">border-area-width: border-shape-bounds</text>
 
   <!-- Expanded border-box enclosing tail (y=88 to y=206) -->
   <rect x="610" y="86" width="172" height="118" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>

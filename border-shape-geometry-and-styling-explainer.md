@@ -13,7 +13,7 @@ When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or 
 To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area`, `border-inset` or `border-gutter` are alternatives):
 
 ```css
-border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) | <length [0,∞]>{1,4}; /* initial: from-border */
+border-area-width: from-border | border-shape-bounds | shape-bounds(<basic-shape>) | <length [0,∞]>{1,4}; /* initial: from-border */
 ```
 
 - Sets the layout width between `padding-box` and `border-box`, regardless of `border-style` and `border-width`.
@@ -32,7 +32,7 @@ border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) |
 /* Speech bubble: tail stays inside border-box; content/abspos/scrollbars stay in padding-box */
 .bubble {
   border: 2px solid black;
-  border-area-width: from-border-shape;
+  border-area-width: border-shape-bounds;
   border-shape: shape(
     from 0% 0%, hline to 100%, vline to 100%,
     hline to 60%, line to 50% calc(100% + 20px), line to 40% 100%,
@@ -47,7 +47,7 @@ border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) |
 
 `border-shape` stays non-layout-affecting by default ([#6997](https://github.com/w3c/csswg-drafts/issues/6997)): anything extending outside `border-box` is strictly ink overflow and does not expand hit-testing (`shaped border edge ∩ border-box`).
 
-We specifically want to avoid inventing an exotic ink-overflow-ish hybrid that expands painting and hit-testing without affecting layout—that immediately opens awkward questions around `getBoundingClientRect()`, scrollable reachability, and overlap with siblings. Expanding `border-box` via `border-area-width` (explicit lengths, `from-border-shape`, or `from-shape(...)`) is a much more robust way to handle protruding tails or arrows: layout, hit-testing, scrollable overflow, `getBoundingClientRect()`, and `background-origin` all stay consistent.
+We specifically want to avoid inventing an exotic ink-overflow-ish hybrid that expands painting and hit-testing without affecting layout—that immediately opens awkward questions around `getBoundingClientRect()`, scrollable reachability, and overlap with siblings. Expanding `border-box` via `border-area-width` (explicit lengths, `border-shape-bounds`, or `shape-bounds(...)`) is a much more robust way to handle protruding tails or arrows: layout, hit-testing, scrollable overflow, `getBoundingClientRect()`, and `background-origin` all stay consistent.
 
 ## 3. `background-clip` ([#14918](https://github.com/w3c/csswg-drafts/issues/14918), [#14943](https://github.com/w3c/csswg-drafts/issues/14943)) *(both one-shape and two-shape)*
 
