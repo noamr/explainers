@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 265" width="840" height="265">
+  <rect x="0.5" y="0.5" width="839" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1e293b; }
+    .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 11px; fill: #475569; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+    .label { font-size: 10.5px; font-weight: 600; }
+    .tiny { font-size: 9.5px; fill: #475569; }
+    .card { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+  </style>
+
+
+  <!-- Panel 1: miterlimit + linejoin -->
+  <rect x="16" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="144" y="38" text-anchor="middle" class="title">Miter limit &amp; linejoin</text>
+  <text x="144" y="54" text-anchor="middle" class="sub">One-shape stroke corners (22° vertex)</text>
+
+  <!-- Left: miterlimit=4 (beveled!) -->
+  <path d="M 73.0 158.8 L 86.0 92.0 L 99.0 158.8" fill="none" stroke="#4f46e5" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <text x="86" y="176" text-anchor="middle" class="code">miterlimit: 4</text>
+  <text x="86" y="190" text-anchor="middle" class="tiny">default (bevels &lt;29°)</text>
+
+  <!-- Right: miterlimit=10 (sharp spike!) -->
+  <path d="M 190.9 158.9 L 202.0 102.0 L 213.1 158.9" fill="none" stroke="#4f46e5" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10"/>
+  <text x="202" y="176" text-anchor="middle" class="code">miterlimit: 10</text>
+  <text x="202" y="190" text-anchor="middle" class="tiny">sharp miter spike</text>
+
+  <!-- Linejoin strip -->
+  <line x1="34" y1="202" x2="254" y2="202" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M 48 232 L 62 214 L 76 232" fill="none" stroke="#0f172a" stroke-width="6" stroke-linejoin="miter"/>
+  <text x="62" y="244" text-anchor="middle" class="tiny">miter</text>
+  <path d="M 130 232 L 144 214 L 158 232" fill="none" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+  <text x="144" y="244" text-anchor="middle" class="tiny">round</text>
+  <path d="M 212 232 L 226 214 L 240 232" fill="none" stroke="#0f172a" stroke-width="6" stroke-linejoin="bevel"/>
+  <text x="226" y="244" text-anchor="middle" class="tiny">bevel</text>
+
+  <!-- Panel 2: dasharray, linecap, dashoffset & border-style -->
+  <rect x="292" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="420" y="38" text-anchor="middle" class="title">Dashing &amp; border-style</text>
+  <text x="420" y="54" text-anchor="middle" class="sub">One-shape stroke patterns</text>
+
+  <!-- Row A: border-style: dashed (dasharray: auto) -->
+  <rect x="320" y="72" width="200" height="44" rx="22" fill="#ffffff" stroke="#0284c7" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="420" y="98" text-anchor="middle" class="code">border-style: dashed</text>
+  <text x="420" y="129" text-anchor="middle" class="tiny">dasharray: auto → respects dashed / dotted</text>
+
+  <!-- Row B: custom dasharray + round linecap -->
+  <rect x="320" y="144" width="200" height="44" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="5" stroke-dasharray="20 12 4 12" stroke-linecap="round" stroke-dashoffset="6"/>
+  <text x="420" y="170" text-anchor="middle" class="code">dasharray: 20 12 4 12</text>
+  <text x="420" y="203" text-anchor="middle" class="tiny">linecap: round + dashoffset override border-style</text>
+
+  <text x="420" y="232" text-anchor="middle" class="tiny" style="fill:#64748b">groove / ridge / inset / outset → rendered as solid</text>
+
+  <!-- Panel 3: Two-shape fill mode -->
+  <rect x="568" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="696" y="38" text-anchor="middle" class="title">Two-shape (fill mode)</text>
+  <text x="696" y="54" text-anchor="middle" class="sub">Solid fill between outer &amp; inner shapes</text>
+
+  <!-- Two-shape fill: outer rounded-ish polygon/circle minus inner offset ellipse using evenodd -->
+  <path fill-rule="evenodd" fill="#0d9488"
+        d="M 624 84 L 774 74 L 786 184 L 610 176 Z
+           M 696 98 A 56 36 0 1 0 696 170 A 56 36 0 1 0 696 98 Z"/>
+  <!-- Inner content fill (white) already cut out by evenodd, add subtle inner/outer labels -->
+  <text x="696" y="138" text-anchor="middle" class="sub">inner shape</text>
+
+  <!-- Callout to fill -->
+  <text x="696" y="206" text-anchor="middle" class="code">filled with border-color</text>
+  <text x="696" y="224" text-anchor="middle" class="tiny">all non-none border-styles fill solid</text>
+  <text x="696" y="239" text-anchor="middle" class="tiny">stroke properties do not apply</text>
+
+</svg>

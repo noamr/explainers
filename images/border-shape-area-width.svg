@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 275" width="840" height="275">
+  <rect x="0.5" y="0.5" width="839" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1e293b; }
+    .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 11px; fill: #475569; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+    .label { font-size: 10.5px; font-weight: 600; }
+    .tiny { font-size: 9.5px; fill: #475569; }
+    .card { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+  </style>
+
+
+  <!-- Panel 1: Regular box with border-area-width -->
+  <rect x="16" y="16" width="256" height="243" rx="8" class="card"/>
+  <text x="144" y="38" text-anchor="middle" class="title">1. Regular box</text>
+  <text x="144" y="54" text-anchor="middle" class="code">border: 3px; border-area-width: 22px</text>
+
+  <!-- Outer border-box (174x114 centered at 144,146) -->
+  <rect x="57" y="89" width="174" height="114" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
+  <!-- Padding box (inset by 26px visually for clear label room) -->
+  <rect x="85" y="115" width="118" height="62" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="144" y="150" text-anchor="middle" class="sub">content + padding</text>
+
+  <!-- Dimension markers -->
+  <!-- 22px band marker on left -->
+  <line x1="60" y1="146" x2="83" y2="146" stroke="#4338ca" stroke-width="1.5"/>
+  <line x1="60" y1="141" x2="60" y2="151" stroke="#4338ca" stroke-width="1.5"/>
+  <line x1="83" y1="141" x2="83" y2="151" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="71.5" y="137" text-anchor="middle" style="font-size:8.5px;fill:#4338ca;font-weight:700">22px</text>
+
+  <!-- Annotations below -->
+  <rect x="34" y="216" width="10" height="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="49" y="225" class="tiny">border area (layout band)</text>
+  <line x1="34" y1="240" x2="46" y2="240" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="51" y="244" class="tiny">padding-box (abspos &amp; scrollbars)</text>
+
+  <!-- Panel 2: Wavy cloud -->
+  <rect x="292" y="16" width="256" height="243" rx="8" class="card"/>
+  <text x="420" y="38" text-anchor="middle" class="title">2. Wavy single-shape</text>
+  <text x="420" y="54" text-anchor="middle" class="code">border: 2px; border-area-width: 20px</text>
+
+  <!-- Outer border-box (176x116 centered at 420,146) -->
+  <rect x="332" y="88" width="176" height="116" fill="#f3e8ff" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Cloud path -->
+  <path d="M 506.0 146.0 L 505.7 147.6 L 504.7 149.1 L 503.2 150.5 L 501.5 151.8 L 499.8 153.0 L 498.4 154.2 L 497.5 155.4 L 497.2 156.8 L 497.5 158.3 L 498.5 160.0 L 499.9 161.9 L 501.4 164.0 L 503.0 166.3 L 504.2 168.5 L 504.8 170.7 L 504.9 172.6 L 504.2 174.3 L 502.9 175.6 L 501.2 176.7 L 499.1 177.5 L 497.0 178.3 L 495.0 179.1 L 493.3 180.1 L 492.0 181.4 L 491.0 183.1 L 490.3 185.1 L 489.7 187.4 L 489.1 189.9 L 488.3 192.3 L 487.1 194.5 L 485.3 196.3 L 483.0 197.4 L 480.2 198.0 L 476.9 197.9 L 473.4 197.2 L 469.7 196.2 L 466.1 195.1 L 462.8 194.0 L 459.7 193.4 L 457.0 193.2 L 454.6 193.5 L 452.4 194.5 L 450.4 195.9 L 448.5 197.5 L 446.5 199.2 L 444.4 200.6 L 442.1 201.6 L 439.6 202.0 L 437.0 201.6 L 434.4 200.7 L 431.8 199.2 L 429.2 197.5 L 426.7 195.8 L 424.4 194.3 L 422.2 193.3 L 420.0 193.0 L 417.8 193.3 L 415.6 194.3 L 413.3 195.8 L 410.8 197.5 L 408.2 199.2 L 405.6 200.7 L 403.0 201.6 L 400.4 202.0 L 397.9 201.6 L 395.6 200.6 L 393.5 199.2 L 391.5 197.5 L 389.6 195.9 L 387.6 194.5 L 385.4 193.5 L 383.0 193.2 L 380.3 193.4 L 377.2 194.0 L 373.9 195.1 L 370.3 196.2 L 366.6 197.2 L 363.1 197.9 L 359.8 198.0 L 357.0 197.4 L 354.7 196.3 L 352.9 194.5 L 351.7 192.3 L 350.9 189.9 L 350.3 187.4 L 349.7 185.1 L 349.0 183.1 L 348.0 181.4 L 346.7 180.1 L 345.0 179.1 L 343.0 178.3 L 340.9 177.5 L 338.8 176.7 L 337.1 175.6 L 335.8 174.3 L 335.1 172.6 L 335.2 170.7 L 335.8 168.5 L 337.0 166.3 L 338.6 164.0 L 340.1 161.9 L 341.5 160.0 L 342.5 158.3 L 342.8 156.8 L 342.5 155.4 L 341.6 154.2 L 340.2 153.0 L 338.5 151.8 L 336.8 150.5 L 335.3 149.1 L 334.3 147.6 L 334.0 146.0 L 334.3 144.4 L 335.3 142.9 L 336.8 141.5 L 338.5 140.2 L 340.2 139.0 L 341.6 137.8 L 342.5 136.6 L 342.8 135.2 L 342.5 133.7 L 341.5 132.0 L 340.1 130.1 L 338.6 128.0 L 337.0 125.7 L 335.8 123.5 L 335.2 121.3 L 335.1 119.4 L 335.8 117.7 L 337.1 116.4 L 338.8 115.3 L 340.9 114.5 L 343.0 113.7 L 345.0 112.9 L 346.7 111.9 L 348.0 110.6 L 349.0 108.9 L 349.7 106.9 L 350.3 104.6 L 350.9 102.1 L 351.7 99.7 L 352.9 97.5 L 354.7 95.7 L 357.0 94.6 L 359.8 94.0 L 363.1 94.1 L 366.6 94.8 L 370.3 95.8 L 373.9 96.9 L 377.2 98.0 L 380.3 98.6 L 383.0 98.8 L 385.4 98.5 L 387.6 97.5 L 389.6 96.1 L 391.5 94.5 L 393.5 92.8 L 395.6 91.4 L 397.9 90.4 L 400.4 90.0 L 403.0 90.4 L 405.6 91.3 L 408.2 92.8 L 410.8 94.5 L 413.3 96.2 L 415.6 97.7 L 417.8 98.7 L 420.0 99.0 L 422.2 98.7 L 424.4 97.7 L 426.7 96.2 L 429.2 94.5 L 431.8 92.8 L 434.4 91.3 L 437.0 90.4 L 439.6 90.0 L 442.1 90.4 L 444.4 91.4 L 446.5 92.8 L 448.5 94.5 L 450.4 96.1 L 452.4 97.5 L 454.6 98.5 L 457.0 98.8 L 459.7 98.6 L 462.8 98.0 L 466.1 96.9 L 469.7 95.8 L 473.4 94.8 L 476.9 94.1 L 480.2 94.0 L 483.0 94.6 L 485.3 95.7 L 487.1 97.5 L 488.3 99.7 L 489.1 102.1 L 489.7 104.6 L 490.3 106.9 L 491.0 108.9 L 492.0 110.6 L 493.3 111.9 L 495.0 112.9 L 497.0 113.7 L 499.1 114.5 L 501.2 115.3 L 502.9 116.4 L 504.2 117.7 L 504.9 119.4 L 504.8 121.3 L 504.2 123.5 L 503.0 125.7 L 501.4 128.0 L 499.9 130.1 L 498.5 132.0 L 497.5 133.7 L 497.2 135.2 L 497.5 136.6 L 498.4 137.8 L 499.8 139.0 L 501.5 140.2 L 503.2 141.5 L 504.7 142.9 L 505.7 144.4 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <!-- Padding box (inset 20px from border-box) -->
+  <rect x="352" y="108" width="136" height="76" fill="#ffffff" fill-opacity="0.7" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="420" y="144" text-anchor="middle" class="sub">content stays</text>
+  <text x="420" y="159" text-anchor="middle" class="sub">clear of waves</text>
+  <!-- Small abspos badge in padding-box corner -->
+  <rect x="444" y="112" width="40" height="15" rx="3" fill="#0284c7"/>
+  <text x="464" y="123" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:600">abspos</text>
+
+  <text x="420" y="224" text-anchor="middle" class="tiny">half-border-box = half stroke (1px inset)</text>
+  <text x="420" y="240" text-anchor="middle" class="tiny">fallback without border-shape: clean 2px box</text>
+
+  <!-- Panel 3: Speech bubble with from-border-shape -->
+  <rect x="568" y="16" width="256" height="243" rx="8" class="card"/>
+  <text x="696" y="38" text-anchor="middle" class="title">3. Protruding tail</text>
+  <text x="696" y="54" text-anchor="middle" class="code">border-area-width: from-border-shape</text>
+
+  <!-- Expanded border-box enclosing tail (y=88 to y=206) -->
+  <rect x="610" y="86" width="172" height="118" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Speech bubble shape resolved against padding-box (614,90 164x82) with tail down to y=202 -->
+  <path d="M 614 90 H 778 V 172 H 712 L 696 202 L 680 172 H 614 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="miter"/>
+  <!-- Padding-box on bubble body -->
+  <rect x="615.5" y="91.5" width="161" height="79" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="696" y="135" text-anchor="middle" class="sub">padding-box (body)</text>
+
+  <!-- Tail height bracket -->
+  <line x1="788" y1="172" x2="788" y2="204" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="784" y1="172" x2="792" y2="172" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="784" y1="204" x2="792" y2="204" stroke="#15803d" stroke-width="1.5"/>
+  <text x="795" y="191" class="tiny" style="fill:#15803d;font-weight:700">tail</text>
+
+  <line x1="586" y1="222" x2="598" y2="222" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="604" y="226" class="tiny">expanded border-box encloses tail</text>
+  <text x="696" y="242" text-anchor="middle" class="tiny">resolves assuming from-border (no cycle)</text>
+
+</svg>

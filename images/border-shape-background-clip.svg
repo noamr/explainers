@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 265" width="840" height="265">
+  <rect x="0.5" y="0.5" width="839" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1e293b; }
+    .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 11px; fill: #475569; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+    .label { font-size: 10.5px; font-weight: 600; }
+    .tiny { font-size: 9.5px; fill: #475569; }
+    .card { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+  </style>
+
+  <defs>
+    <clipPath id="innerClip"><path d="M 657.9 97.0 L 734.1 97.0 L 766.9 142.0 L 734.1 187.0 L 657.9 187.0 L 625.1 142.0 Z"/></clipPath>
+  </defs>
+  <rect x="16" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="144" y="38" text-anchor="middle" class="code" style="font-weight:700;font-size:11.5px;fill:#0f172a">background-clip: border-box</text>
+  <path d="M 96.8 79.0 L 191.2 79.0 L 237.1 142.0 L 191.2 205.0 L 96.8 205.0 L 50.9 142.0 Z" fill="#38bdf8"/>
+  <path d="M 101.4 88.0 L 186.6 88.0 L 226.0 142.0 L 186.6 196.0 L 101.4 196.0 L 62.0 142.0 Z" fill="none" stroke="#6366f1" stroke-opacity="0.48" stroke-width="18" stroke-linejoin="miter"/>
+  <path d="M 96.8 79.0 L 191.2 79.0 L 237.1 142.0 L 191.2 205.0 L 96.8 205.0 L 50.9 142.0 Z" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="144" y="220" text-anchor="middle" class="label" style="fill:#0369a1">shaped border edge</text>
+  <text x="144" y="236" text-anchor="middle" class="tiny">paints under translucent border</text>
+  <rect x="292" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="420" y="38" text-anchor="middle" class="code" style="font-weight:700;font-size:11.5px;fill:#0f172a">background-clip: padding-box</text>
+  <path d="M 381.9 97.0 L 458.1 97.0 L 490.9 142.0 L 458.1 187.0 L 381.9 187.0 L 349.1 142.0 Z" fill="#38bdf8"/>
+  <path d="M 377.4 88.0 L 462.6 88.0 L 502.0 142.0 L 462.6 196.0 L 377.4 196.0 L 338.0 142.0 Z" fill="none" stroke="#6366f1" stroke-opacity="0.48" stroke-width="18" stroke-linejoin="miter"/>
+  <path d="M 381.9 97.0 L 458.1 97.0 L 490.9 142.0 L 458.1 187.0 L 381.9 187.0 L 349.1 142.0 Z" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="420" y="220" text-anchor="middle" class="label" style="fill:#0369a1">shaped padding edge</text>
+  <text x="420" y="236" text-anchor="middle" class="tiny">stops at inner edge of stroke</text>
+  <rect x="568" y="16" width="256" height="233" rx="8" class="card"/>
+  <text x="696" y="38" text-anchor="middle" class="code" style="font-weight:700;font-size:11.5px;fill:#0f172a">background-clip: content-box</text>
+  <rect x="640" y="106" width="112" height="72" fill="#38bdf8" clip-path="url(#innerClip)"/>
+  <path d="M 653.4 88.0 L 738.6 88.0 L 778.0 142.0 L 738.6 196.0 L 653.4 196.0 L 614.0 142.0 Z" fill="none" stroke="#6366f1" stroke-opacity="0.48" stroke-width="18" stroke-linejoin="miter"/>
+  <rect x="640" y="106" width="112" height="72" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="696" y="146" text-anchor="middle" style="font-size:10px;fill:#0f172a;font-weight:600">content-box</text>
+  <text x="696" y="220" text-anchor="middle" class="label" style="fill:#0369a1">content-box ∩ shaped padding edge</text>
+  <text x="696" y="236" text-anchor="middle" class="tiny">rectangular, never leaks past shape</text>
+</svg>
