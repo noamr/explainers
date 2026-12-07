@@ -2,19 +2,19 @@
 
 Discussions around [`<link rel="stylesheet" import="...">`](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/ShadowDOM/explainer.md) ([whatwg/html#10673](https://github.com/whatwg/html/issues/10673)), `@import` in CSS modules ([WICG/webcomponents#759](https://github.com/WICG/webcomponents/issues/759#issuecomment-490685490)), import maps in CSS ([w3c/csswg-drafts#8297](https://github.com/w3c/csswg-drafts/issues/8297)), and `specifier:` ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)) all point to the same question: what's the endgame for modules across JS, HTML, and CSS?
 
-Here's a cohesive model:
+Here's a stab at a cohesive model:
 
 1. Classic CSS `@import` stays as today.
-2. CSS imports modules via a new `module` `<url-modifier>` (`url("..." module)`).
-3. Inside modules, `@import` only accepts `module`—never implicitly.
-4. HTML imports modules via the `import` attribute (`href`/`src` as fallback).
+2. CSS gets a new `module` `<url-modifier>` (`url("..." module)`).
+3. Inside modules, `@import` only accepts `module` - never implicitly.
+4. HTML imports modules via the `import` attribute, with `href`/`src` as fallback using ordinary fetching.
 5. Future module types (images, fonts, etc.) plug into the same `import` attribute and `module` modifier.
 
-| Surface | Module syntax | Classic / fallback | Expected type comes from |
-| :--- | :--- | :--- | :--- |
-| **JS** | `import x from "spec" with { type }` | `fetch(url)` / `<script src>` | `with { type }` (default: JS) |
-| **HTML** | `import="spec"` attribute | `href="..."` / `src="..."` | Element + `rel`/`as` (`<link rel="stylesheet">` → `css`, `<img>` → `image`) |
-| **CSS** | `url("spec" module)` / `src("spec" module)` | `url("...")` / `@import "..."` | CSS slot (`@import` → `css`, `<image>` → `image`, `@font-face` → `font`) |
+| Surface | Module syntax | Classic / fallback |
+| :--- | :--- | :--- |
+| **JS** | `import x from "spec" with { type }` | `fetch(url)` / `<script src>` |
+| **HTML** | `import="spec"` attribute | `href="..."` / `src="..."` |
+| **CSS** | `url("spec" module)` / `src("spec" module)` | `url("...")` / `@import "..."` |
 
 HTML and CSS slots already fix the expected module type, preserving the same security guarantee as JS `with { type }` without extra syntax.
 
@@ -22,7 +22,7 @@ HTML and CSS slots already fix the expected module type, preserving the same sec
 
 ## 1. CSS: `url("..." module)`
 
-Builds on [CSS Values 4/5 `<url-modifier>`](https://drafts.csswg.org/css-values-5/#request-url-modifiers) alongside `cross-origin()`, `integrity()`, and `referrer-policy()`:
+Builds on [CSS Values 5 `<url-modifier>`](https://drafts.csswg.org/css-values-5/#request-url-modifiers) alongside `cross-origin()` etc:
 
 ```css
 @import url("design-system/tokens" module) layer(tokens);
@@ -30,14 +30,16 @@ Builds on [CSS Values 4/5 `<url-modifier>`](https://drafts.csswg.org/css-values-
 @import url("https://cdn.example/print.css" module integrity("sha384-...")) print;
 ```
 
-- **One-way bridge:** Classic stylesheets can use `@import url("..." module)`. Inside CSS modules, classic `@import` stays disallowed as today—only `@import url("..." module)` works.
-- **Always explicit:** Unlike JS, `@import "foo.css"` is already valid classic CSS with different semantics (relative URL vs. bare specifier). Requiring `module` means a `.css` file never changes meaning based on how it was loaded. *(Existing property-level `url()` in CSS modules stays classic unless opted in.)*
+- Classic stylesheets can use `@import url("..." module)`. Inside CSS modules, classic `@import` stays disallowed as today—only `@import url("..." module)` works.
+- Unlike JS, `@import "foo.css"` is already valid classic CSS with different semantics (relative URL vs. bare specifier). Requiring `module` means a `.css` file never changes meaning based on how it was loaded. *(Existing property-level `url()` in CSS modules stays classic unless opted in.)*
 
 ---
 
 ## 2. CSSOM, cascade, and edge cases
 
-Mirrors constructed stylesheets and `<link rel="stylesheet" import="...">` (addressing [WICG/webcomponents#759](https://github.com/WICG/webcomponents/issues/759#issuecomment-490685490)). *(Note: the CSSOM and edge-case details below are initial direction and to be discussed in detail at a later stage.)*
+*(Note: the CSSOM and edge-case details below are initial direction and to be discussed in detail at a later stage.)*
+
+Mirrors constructed stylesheets and `<link rel="stylesheet" import="...">` (addressing [WICG/webcomponents#759](https://github.com/WICG/webcomponents/issues/759#issuecomment-490685490)). 
 
 - **Shared sheet:** `@import url("base" module)`, `<link import="base">`, and JS `import` share one constructed `CSSStyleSheet` (`ownerNode`, `parentStyleSheet`, `ownerRule` are `null`). Classic `@import` keeps its 1:1 tree.
 - **Cascade:** Applies at the `@import` position; use `layer(...)` for fixed ordering regardless of import order.
@@ -100,8 +102,17 @@ Even for immutable assets—just like `text` and `bytes` modules ([whatwg/html#9
 }
 ```
 
-- **Eager vs. lazy:** `@import url("..." module)` blocks the module graph; property-level `url("..." module)` (`background-image`, `@font-face`) resolves lazily on demand (use `<link rel="modulepreload">` to fetch eagerly).
-- **Orthogonal to producers:** How modules enter the `(URL, module type)` map (HTTP, future inline modules, bundles) is independent of how JS, HTML, and CSS consume them.
+### 4.1 Responsive images (`srcset`)
+
+For `srcset` / `imagesrcset`, an `import` (or `module`) descriptor in the microsyntax mirrors CSS `url("..." module)` and gets progressive fallback for free—HTML's `srcset` parser drops candidates with unknown descriptors in older browsers, while supporting browsers keep the first match for each density/width:
+
+```html
+<img src="/fallback/1x.webp"
+     srcset="brand/logo-1x 1x import, brand/logo-2x 2x import,
+             /fallback/1x.webp 1x, /fallback/2x.webp 2x">
+```
+
+*(Alternative: a parallel `importset` / `imageimportset` attribute mirroring `import` vs. `src`, avoiding repeated keywords per candidate.)*
 
 ---
 
@@ -118,5 +129,4 @@ Even for immutable assets—just like `text` and `bytes` modules ([whatwg/html#9
 
 - **`CSSImportRule` reflection:** How `cssText`/`href` serialize `url("foo" module)`, and whether to expose module mode or resolved URL.
 - **`@import` fallback:** Is `@supports` / HTML `<link import href>` enough, since `@import` lacks single-rule fallback?
-- **Responsive images:** Using an `import` (or `module`) descriptor inside `srcset`/`imagesrcset` (e.g., `srcset="logo-1x 1x import, /fallback/1x.webp 1x"`, where older browsers drop unknown descriptors for free fallback) vs. a parallel `importset` attribute.
 - **Ambiguous CSS `<url>` slots:** Picking expected module type for properties like `mask-image` or `filter` (image vs. SVG).
