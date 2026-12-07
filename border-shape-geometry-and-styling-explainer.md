@@ -1,6 +1,6 @@
 # `border-shape`: Geometry, Clipping, and Stroke Styling
 
-A few open `border-shape` issues—[#14918](https://github.com/w3c/csswg-drafts/issues/14918), [#14943](https://github.com/w3c/csswg-drafts/issues/14943), [#14924](https://github.com/w3c/csswg-drafts/issues/14924), [#13506](https://github.com/w3c/csswg-drafts/issues/13506), [#14952](https://github.com/w3c/csswg-drafts/issues/14952), [#14953](https://github.com/w3c/csswg-drafts/issues/14953)/[#14149](https://github.com/w3c/csswg-drafts/issues/14149), and [#14150](https://github.com/w3c/csswg-drafts/issues/14150)—are really facets of the same problem: how `border-shape` interacts with box geometry, `background-clip`, overflow/hit-testing, and stroking.
+A few open `border-shape` issues—[#14918](https://github.com/w3c/csswg-drafts/issues/14918), [#14943](https://github.com/w3c/csswg-drafts/issues/14943), [#14924](https://github.com/w3c/csswg-drafts/issues/14924), [#13506](https://github.com/w3c/csswg-drafts/issues/13506), [#14952](https://github.com/w3c/csswg-drafts/issues/14952), [#14953](https://github.com/w3c/csswg-drafts/issues/14953)/[#14149](https://github.com/w3c/csswg-drafts/issues/14149), and [#14150](https://github.com/w3c/csswg-drafts/issues/14150)—are facets of the meta-issue of how `border-shape` interacts with box geometry, `background-clip`, overflow/hit-testing, and stroking.
 
 Here is a proposal to solve them together.
 
@@ -8,17 +8,16 @@ Here is a proposal to solve them together.
 
 ![border-area-width diagrams showing regular box, wavy single-shape, and protruding speech-bubble tail](./images/border-shape-area-width.svg)
 
-When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or protrudes (like a speech-bubble tail), coupling layout space to `border-width` breaks down. Using `padding` instead misplaces abspos elements and scrollbars, while a `border-stroke-width` override can't automatically expand the layout border area from the shape (`from-border-shape` / `from-shape(...)`).
+When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or protrudes (like a speech-bubble tail), coupling layout space to `border-width` doesn't convey the author's intent. Using `padding` instead misplaces abspos elements and scrollbars, while a `border-stroke-width` override can't automatically expand the layout border area from the shape.
 
-To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area` or `border-gutter` are alternatives):
+To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area`, `border-inset` or `border-gutter` are alternatives):
 
 ```css
 border-area-width: from-border | from-border-shape | from-shape(<basic-shape>) | <length [0,∞]>{1,4}; /* initial: from-border */
 ```
 
-- Sets the layout width between `padding-box` and `border-box`, even when `border-style: none` or `border-width: 0`.
-- `from-border-shape` / `from-shape(<basic-shape>)` expand the border area on each side to enclose the shape's outer bounding box (including stroke width for single-shape `border-shape`; `shape-outside` already resolves `<basic-shape>` geometry in layout). To avoid circularity, when a shape uses a `border-box`-dependent reference box (such as `border-box` or the default `half-border-box`), it resolves assuming `border-area-width: from-border` (anchored around `padding-box`)—and for `from-border-shape`, `border-shape` keeps that same unexpanded reference box when painting so protruding edges land flush with the expanded `border-box`.
-- When `border-shape: none`, `border-width` paints along the outer edge of the border area (also useful for `border-image` and `corner-shape`).
+- Sets the layout width between `padding-box` and `border-box`, regardless of `border-style` and `border-width`.
+- `border-shape-bounds` / `shape-bounds(<basic-shape>)` expand the border area on each side to enclose the shape's outer bounding box, including stroke width for single-shape `border-shape`. To avoid circularity, the given shape or `border-shape` resolves assuming `border-area-width: from-border`.
 - `half-border-box` is inset from `border-box` by half the painted `border-width` (a half-stroke inset), so single-shape strokes still sit flush inside `border-box`.
 - `border-width: 0` / `border-style: none` does not cancel `border-shape` (matching `border-radius`).
 
