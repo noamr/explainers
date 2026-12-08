@@ -118,8 +118,12 @@ For `srcset` / `imagesrcset`, an `import` (or `module`) descriptor in the micros
 
 ## Alternatives considered
 
-- **Implicit module `@import` (`<style type="module">`):** Context-dependent meaning for `@import "foo.css"`, no bridge from classic CSS, and doesn't cover property `url()`.
+Broadly, module-ness can either be encoded **inside the URL** (like a protocol or fragment) or expressed **beside the URL as a modifier** (like CORS or `integrity`). The tradeoffs below point to the modifier approach being more feasible and suitable:
+
 - **`specifier:` URLs ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)):** Import maps are designed so importers don't need to know whether a URL is remapped—requiring a `specifier:` prefix forces awkward nested URLs (`specifier:https://cdn.example.com/theme.css`) and hard-fails in older browsers. `specifier:` could still be useful as a general URL-mapping mechanism, but it doesn't replace an explicit opt-in for importing via the module map.
+- **Boolean `import` attribute + `specifier:`:** Possible, but clunky since importers still have to know when they're going through an import map. This tension is specific to HTML because `href`/`src` already reflect as URLs—a boolean `module` URL modifier in CSS doesn't have this issue.
+- **Hash-fragment directives (e.g., `#:~:module`):** Possible, but feels like the wrong tool—fragments normally address something inside the content rather than how it's fetched, cached, or resolved (and don't solve bare specifiers).
+- **Implicit module `@import` (`<style type="module">`):** Context-dependent meaning for `@import "foo.css"`, no bridge from classic CSS, and doesn't cover property `url()`.
 - **`type="module"` + `nomodule` on `<link>`:** Repurposes MIME `type`, overloads `href`, needs duplicate fallback elements, and doesn't work on `<img>`.
 - **`@import-module` / `module()`:** Either stylesheet-only or duplicates `<url>`/`<src>` instead of reusing `<url-modifier>` once.
 
