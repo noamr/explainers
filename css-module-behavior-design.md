@@ -119,7 +119,7 @@ For `srcset` / `imagesrcset`, an `import` (or `module`) descriptor in the micros
 ## Alternatives considered
 
 - **Implicit module `@import` (`<style type="module">`):** Context-dependent meaning for `@import "foo.css"`, no bridge from classic CSS, and doesn't cover property `url()`.
-- **`specifier:` URLs ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)):** Hard-fails in older browsers, leaks into non-module URLs (`<a>`, `<iframe>`, `fetch()`), and fits relative modules awkwardly (`specifier:./foo.css`?).
+- **`specifier:` URLs ([whatwg/html#12163](https://github.com/whatwg/html/issues/12163)):** Import maps are designed so importers don't need to know whether a URL is remapped—requiring a `specifier:` prefix forces awkward nested URLs (`specifier:https://cdn.example.com/theme.css`) and hard-fails in older browsers. `specifier:` could still be useful as a general URL-mapping mechanism, but it doesn't replace an explicit opt-in for importing via the module map.
 - **`type="module"` + `nomodule` on `<link>`:** Repurposes MIME `type`, overloads `href`, needs duplicate fallback elements, and doesn't work on `<img>`.
 - **`@import-module` / `module()`:** Either stylesheet-only or duplicates `<url>`/`<src>` instead of reusing `<url-modifier>` once.
 
