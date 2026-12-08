@@ -10,13 +10,13 @@ Here is a proposal to solve them together.
 
 When a shape is wavy (like a cloud with a `2px` stroke inside a `20px` band) or protrudes (like a speech-bubble tail), coupling layout space to `border-width` doesn't convey the author's intent. Using `padding` instead misplaces abspos elements and scrollbars, while a `border-stroke-width` override can't automatically expand the layout border area from the shape.
 
-To decouple layout border space from painted `border-width`, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area`, `border-inset` or `border-gutter` are alternatives):
+To decouple the box model's border area from the drawn border stroke width, introduce `border-area-width` (shorthand + physical/logical longhands; name TBD—`border-area`, `border-inset` or `border-gutter` are alternatives). Importantly, this does **not** add any new component or layer to the CSS box model—a box still has the same content, padding, border, and margin areas; it simply splits the layout width of the border area from the painted stroke width (`border-width`):
 
 ```css
 border-area-width: from-border | border-shape-bounds | shape-bounds(<basic-shape>) | <length [0,∞]>{1,4}; /* initial: from-border */
 ```
 
-- Sets the layout width between `padding-box` and `border-box`, regardless of `border-style` and `border-width`.
+- Sets the box-model width of the border area (the distance between `padding-box` and `border-box`), regardless of `border-style` and `border-width`, while `border-width` remains the drawn border stroke width.
 - `border-shape-bounds` / `shape-bounds(<basic-shape>)` expand the border area on each side to enclose the shape's outer bounding box, including stroke width for single-shape `border-shape`. To avoid circularity, the given shape or `border-shape` resolves assuming `border-area-width: from-border`.
 - `half-border-box` is inset from `border-box` by half the painted `border-width` (a half-stroke inset), so single-shape strokes still sit flush inside `border-box`.
 - `border-width: 0` / `border-style: none` does not cancel `border-shape` (matching `border-radius`).
@@ -77,5 +77,5 @@ Since `border-width` and `border-color` remain the source of truth for width and
 
 ## Alternatives considered
 
-- **`border-shape-stroke-width` instead of `border-area-width`:** Leaves the box model untouched, but doesn't unlock `border-shape-bounds` / `shape-bounds(<basic-shape>)` to expand the layout border area around protruding shapes, creates two competing width properties for the same stroke, and doesn't generalize to borderless shapes, two-shape mode, or `border-image`.
+- **`border-shape-stroke-width` instead of `border-area-width`:** Keeps `border-width` coupled to layout, so it doesn't unlock `border-shape-bounds` / `shape-bounds(<basic-shape>)` to expand the layout border area around protruding shapes, creates two competing width properties for the same stroke, and doesn't generalize to borderless shapes, two-shape mode, or `border-image`.
 - **Expanding the background and hit-testing area without expanding layout (a new ink-overflow-ish mode):** Introduces too many undefined invariants—e.g. what `getBoundingClientRect()`, `background-origin`, and scrollable overflow should report when clickable painted regions live outside `border-box`, and how they avoid overlapping siblings. Expanding `border-box` explicitly via `border-area-width` keeps all of those invariants intact.
