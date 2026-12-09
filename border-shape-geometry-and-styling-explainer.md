@@ -16,12 +16,12 @@ Rather than adding a new box-model property, keep `border-width` as the box mode
 /* Override the drawn stroke width for single-shape border-shape */
 border-stroke-width: from-border | <line-width>; /* initial: from-border */
 
-/* Allow border-width (and per-side border-*-width) to enclose the border-shape */
-border-width: [ <line-width> | enclose-border-shape ]{1,4};
+/* Allow each border-*-width longhand (and thus the border-width / border shorthands) to enclose the border-shape */
+border-*-width: <line-width> | enclose-border-shape;
 ```
 
-- **`border-stroke-width`** *(one-shape only)*: overrides the drawn stroke width while `border-width` keeps controlling the box-model border area.
-- **`enclose-border-shape`** *(both one-shape and two-shape)*: expands the used `border-width` on that side to enclose `border-shape`'s outer bounding box (including stroke width for single-shape `border-shape`), even when `border-style: none`.
+- **`border-stroke-width`** *(one-shape only)*: overrides the drawn stroke width while `border-*-width` keeps controlling the box-model border area.
+- **`enclose-border-shape`** *(both one-shape and two-shape)*: a value on each `border-*-width` longhand (and therefore usable via the `border-width` / `border` shorthands). Each side gets its own **used value** expanding to enclose `border-shape`'s outer bounding box on that side (including stroke width for single-shape `border-shape`), even when `border-style: none`.
 - **Avoiding circularity:** When resolving `border-shape` for a side set to `enclose-border-shape`, that side resolves assuming a `border-width` equal to the stroke width (`border-stroke-width` if explicit, `medium` if `from-border` with a non-`none` `border-style`, or `0` if `border-style: none` or in two-shape mode). `border-shape` keeps that same unexpanded reference box when painting so protruding edges land flush with `border-box`.
 - **`half-border-box`** is inset from `border-box` by half the drawn stroke width (which equals half `border-width` when `border-stroke-width: from-border`), so single-shape strokes still sit flush inside `border-box`.
 - `border-width: 0` / `border-style: none` does not cancel `border-shape` (matching `border-radius`).
