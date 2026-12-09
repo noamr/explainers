@@ -12,71 +12,65 @@
   </style>
 
 
-  <!-- Panel 1: Regular box with border-area-width -->
+  <!-- Panel 1: Wavy cloud with border-width + border-stroke-width -->
   <rect x="16" y="16" width="256" height="243" rx="8" class="card"/>
-  <text x="144" y="38" text-anchor="middle" class="title">1. Regular box</text>
-  <text x="144" y="54" text-anchor="middle" class="code">border: 3px; border-area-width: 22px</text>
+  <text x="144" y="38" text-anchor="middle" class="title">1. Wavy single-shape</text>
+  <text x="144" y="54" text-anchor="middle" class="code">border: 20px; border-stroke-width: 2px</text>
 
-  <!-- Outer border-box (174x114 centered at 144,146) -->
-  <rect x="57" y="89" width="174" height="114" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
-  <!-- Padding box (inset by 26px visually for clear label room) -->
-  <rect x="85" y="115" width="118" height="62" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="144" y="150" text-anchor="middle" class="sub">content + padding</text>
-
-  <!-- Dimension markers -->
-  <!-- 22px band marker on left -->
-  <line x1="60" y1="146" x2="83" y2="146" stroke="#4338ca" stroke-width="1.5"/>
-  <line x1="60" y1="141" x2="60" y2="151" stroke="#4338ca" stroke-width="1.5"/>
-  <line x1="83" y1="141" x2="83" y2="151" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="71.5" y="137" text-anchor="middle" style="font-size:8.5px;fill:#4338ca;font-weight:700">22px</text>
-
-  <!-- Annotations below -->
-  <rect x="34" y="216" width="10" height="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="49" y="225" class="tiny">border area (layout band)</text>
-  <line x1="34" y1="240" x2="46" y2="240" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="51" y="244" class="tiny">padding-box (abspos &amp; scrollbars)</text>
-
-  <!-- Panel 2: Wavy cloud -->
-  <rect x="292" y="16" width="256" height="243" rx="8" class="card"/>
-  <text x="420" y="38" text-anchor="middle" class="title">2. Wavy single-shape</text>
-  <text x="420" y="54" text-anchor="middle" class="code">border: 2px; border-area-width: 20px</text>
-
-  <!-- Outer border-box (176x116 centered at 420,146) -->
-  <rect x="332" y="88" width="176" height="116" fill="#f3e8ff" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Outer border-box (176x112 centered at 144,148) -->
+  <rect x="56" y="92" width="176" height="112" fill="#f3e8ff" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
   <!-- Cloud path -->
-  <path d="M 506.0 146.0 L 505.7 147.6 L 504.7 149.1 L 503.2 150.5 L 501.5 151.8 L 499.8 153.0 L 498.4 154.2 L 497.5 155.4 L 497.2 156.8 L 497.5 158.3 L 498.5 160.0 L 499.9 161.9 L 501.4 164.0 L 503.0 166.3 L 504.2 168.5 L 504.8 170.7 L 504.9 172.6 L 504.2 174.3 L 502.9 175.6 L 501.2 176.7 L 499.1 177.5 L 497.0 178.3 L 495.0 179.1 L 493.3 180.1 L 492.0 181.4 L 491.0 183.1 L 490.3 185.1 L 489.7 187.4 L 489.1 189.9 L 488.3 192.3 L 487.1 194.5 L 485.3 196.3 L 483.0 197.4 L 480.2 198.0 L 476.9 197.9 L 473.4 197.2 L 469.7 196.2 L 466.1 195.1 L 462.8 194.0 L 459.7 193.4 L 457.0 193.2 L 454.6 193.5 L 452.4 194.5 L 450.4 195.9 L 448.5 197.5 L 446.5 199.2 L 444.4 200.6 L 442.1 201.6 L 439.6 202.0 L 437.0 201.6 L 434.4 200.7 L 431.8 199.2 L 429.2 197.5 L 426.7 195.8 L 424.4 194.3 L 422.2 193.3 L 420.0 193.0 L 417.8 193.3 L 415.6 194.3 L 413.3 195.8 L 410.8 197.5 L 408.2 199.2 L 405.6 200.7 L 403.0 201.6 L 400.4 202.0 L 397.9 201.6 L 395.6 200.6 L 393.5 199.2 L 391.5 197.5 L 389.6 195.9 L 387.6 194.5 L 385.4 193.5 L 383.0 193.2 L 380.3 193.4 L 377.2 194.0 L 373.9 195.1 L 370.3 196.2 L 366.6 197.2 L 363.1 197.9 L 359.8 198.0 L 357.0 197.4 L 354.7 196.3 L 352.9 194.5 L 351.7 192.3 L 350.9 189.9 L 350.3 187.4 L 349.7 185.1 L 349.0 183.1 L 348.0 181.4 L 346.7 180.1 L 345.0 179.1 L 343.0 178.3 L 340.9 177.5 L 338.8 176.7 L 337.1 175.6 L 335.8 174.3 L 335.1 172.6 L 335.2 170.7 L 335.8 168.5 L 337.0 166.3 L 338.6 164.0 L 340.1 161.9 L 341.5 160.0 L 342.5 158.3 L 342.8 156.8 L 342.5 155.4 L 341.6 154.2 L 340.2 153.0 L 338.5 151.8 L 336.8 150.5 L 335.3 149.1 L 334.3 147.6 L 334.0 146.0 L 334.3 144.4 L 335.3 142.9 L 336.8 141.5 L 338.5 140.2 L 340.2 139.0 L 341.6 137.8 L 342.5 136.6 L 342.8 135.2 L 342.5 133.7 L 341.5 132.0 L 340.1 130.1 L 338.6 128.0 L 337.0 125.7 L 335.8 123.5 L 335.2 121.3 L 335.1 119.4 L 335.8 117.7 L 337.1 116.4 L 338.8 115.3 L 340.9 114.5 L 343.0 113.7 L 345.0 112.9 L 346.7 111.9 L 348.0 110.6 L 349.0 108.9 L 349.7 106.9 L 350.3 104.6 L 350.9 102.1 L 351.7 99.7 L 352.9 97.5 L 354.7 95.7 L 357.0 94.6 L 359.8 94.0 L 363.1 94.1 L 366.6 94.8 L 370.3 95.8 L 373.9 96.9 L 377.2 98.0 L 380.3 98.6 L 383.0 98.8 L 385.4 98.5 L 387.6 97.5 L 389.6 96.1 L 391.5 94.5 L 393.5 92.8 L 395.6 91.4 L 397.9 90.4 L 400.4 90.0 L 403.0 90.4 L 405.6 91.3 L 408.2 92.8 L 410.8 94.5 L 413.3 96.2 L 415.6 97.7 L 417.8 98.7 L 420.0 99.0 L 422.2 98.7 L 424.4 97.7 L 426.7 96.2 L 429.2 94.5 L 431.8 92.8 L 434.4 91.3 L 437.0 90.4 L 439.6 90.0 L 442.1 90.4 L 444.4 91.4 L 446.5 92.8 L 448.5 94.5 L 450.4 96.1 L 452.4 97.5 L 454.6 98.5 L 457.0 98.8 L 459.7 98.6 L 462.8 98.0 L 466.1 96.9 L 469.7 95.8 L 473.4 94.8 L 476.9 94.1 L 480.2 94.0 L 483.0 94.6 L 485.3 95.7 L 487.1 97.5 L 488.3 99.7 L 489.1 102.1 L 489.7 104.6 L 490.3 106.9 L 491.0 108.9 L 492.0 110.6 L 493.3 111.9 L 495.0 112.9 L 497.0 113.7 L 499.1 114.5 L 501.2 115.3 L 502.9 116.4 L 504.2 117.7 L 504.9 119.4 L 504.8 121.3 L 504.2 123.5 L 503.0 125.7 L 501.4 128.0 L 499.9 130.1 L 498.5 132.0 L 497.5 133.7 L 497.2 135.2 L 497.5 136.6 L 498.4 137.8 L 499.8 139.0 L 501.5 140.2 L 503.2 141.5 L 504.7 142.9 L 505.7 144.4 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <path d="M 230.0 148.0 L 229.7 149.5 L 228.7 151.0 L 227.2 152.3 L 225.5 153.6 L 223.8 154.8 L 222.4 155.9 L 221.5 157.0 L 221.2 158.3 L 221.5 159.8 L 222.5 161.4 L 223.9 163.3 L 225.4 165.3 L 227.0 167.5 L 228.2 169.7 L 228.8 171.8 L 228.9 173.7 L 228.2 175.3 L 226.9 176.5 L 225.2 177.5 L 223.1 178.3 L 221.0 179.0 L 219.0 179.8 L 217.3 180.7 L 216.0 181.9 L 215.0 183.6 L 214.3 185.5 L 213.7 187.8 L 213.1 190.2 L 212.3 192.6 L 211.1 194.8 L 209.3 196.5 L 207.0 197.6 L 204.2 198.1 L 200.9 198.0 L 197.4 197.3 L 193.7 196.3 L 190.1 195.1 L 186.8 194.1 L 183.7 193.4 L 181.0 193.2 L 178.6 193.6 L 176.4 194.5 L 174.4 195.9 L 172.5 197.6 L 170.5 199.2 L 168.4 200.6 L 166.1 201.6 L 163.6 202.0 L 161.0 201.6 L 158.4 200.7 L 155.8 199.2 L 153.2 197.5 L 150.7 195.8 L 148.4 194.3 L 146.2 193.3 L 144.0 193.0 L 141.8 193.3 L 139.6 194.3 L 137.3 195.8 L 134.8 197.5 L 132.2 199.2 L 129.6 200.7 L 127.0 201.6 L 124.4 202.0 L 121.9 201.6 L 119.6 200.6 L 117.5 199.2 L 115.5 197.6 L 113.6 195.9 L 111.6 194.5 L 109.4 193.6 L 107.0 193.2 L 104.3 193.4 L 101.2 194.1 L 97.9 195.1 L 94.3 196.3 L 90.6 197.3 L 87.1 198.0 L 83.8 198.1 L 81.0 197.6 L 78.7 196.5 L 76.9 194.8 L 75.7 192.6 L 74.9 190.2 L 74.3 187.8 L 73.7 185.5 L 73.0 183.6 L 72.0 181.9 L 70.7 180.7 L 69.0 179.8 L 67.0 179.0 L 64.9 178.3 L 62.8 177.5 L 61.1 176.5 L 59.8 175.3 L 59.1 173.7 L 59.2 171.8 L 59.8 169.7 L 61.0 167.5 L 62.6 165.3 L 64.1 163.3 L 65.5 161.4 L 66.5 159.8 L 66.8 158.3 L 66.5 157.0 L 65.6 155.9 L 64.2 154.8 L 62.5 153.6 L 60.8 152.3 L 59.3 151.0 L 58.3 149.5 L 58.0 148.0 L 58.3 146.5 L 59.3 145.0 L 60.8 143.7 L 62.5 142.4 L 64.2 141.2 L 65.6 140.1 L 66.5 139.0 L 66.8 137.7 L 66.5 136.2 L 65.5 134.6 L 64.1 132.7 L 62.6 130.7 L 61.0 128.5 L 59.8 126.3 L 59.2 124.2 L 59.1 122.3 L 59.8 120.7 L 61.1 119.5 L 62.8 118.5 L 64.9 117.7 L 67.0 117.0 L 69.0 116.2 L 70.7 115.3 L 72.0 114.1 L 73.0 112.4 L 73.7 110.5 L 74.3 108.2 L 74.9 105.8 L 75.7 103.4 L 76.9 101.2 L 78.7 99.5 L 81.0 98.4 L 83.8 97.9 L 87.1 98.0 L 90.6 98.7 L 94.3 99.7 L 97.9 100.9 L 101.2 101.9 L 104.3 102.6 L 107.0 102.8 L 109.4 102.4 L 111.6 101.5 L 113.6 100.1 L 115.5 98.4 L 117.5 96.8 L 119.6 95.4 L 121.9 94.4 L 124.4 94.0 L 127.0 94.4 L 129.6 95.3 L 132.2 96.8 L 134.8 98.5 L 137.3 100.2 L 139.6 101.7 L 141.8 102.7 L 144.0 103.0 L 146.2 102.7 L 148.4 101.7 L 150.7 100.2 L 153.2 98.5 L 155.8 96.8 L 158.4 95.3 L 161.0 94.4 L 163.6 94.0 L 166.1 94.4 L 168.4 95.4 L 170.5 96.8 L 172.5 98.4 L 174.4 100.1 L 176.4 101.5 L 178.6 102.4 L 181.0 102.8 L 183.7 102.6 L 186.8 101.9 L 190.1 100.9 L 193.7 99.7 L 197.4 98.7 L 200.9 98.0 L 204.2 97.9 L 207.0 98.4 L 209.3 99.5 L 211.1 101.2 L 212.3 103.4 L 213.1 105.8 L 213.7 108.2 L 214.3 110.5 L 215.0 112.4 L 216.0 114.1 L 217.3 115.3 L 219.0 116.2 L 221.0 117.0 L 223.1 117.7 L 225.2 118.5 L 226.9 119.5 L 228.2 120.7 L 228.9 122.3 L 228.8 124.2 L 228.2 126.3 L 227.0 128.5 L 225.4 130.7 L 223.9 132.7 L 222.5 134.6 L 221.5 136.2 L 221.2 137.7 L 221.5 139.0 L 222.4 140.1 L 223.8 141.2 L 225.5 142.4 L 227.2 143.7 L 228.7 145.0 L 229.7 146.5 Z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
   <!-- Padding box (inset 20px from border-box) -->
-  <rect x="352" y="108" width="136" height="76" fill="#ffffff" fill-opacity="0.7" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="420" y="144" text-anchor="middle" class="sub">content stays</text>
-  <text x="420" y="159" text-anchor="middle" class="sub">clear of waves</text>
+  <rect x="76" y="112" width="136" height="72" fill="#ffffff" fill-opacity="0.7" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="144" y="146" text-anchor="middle" class="sub">content stays</text>
+  <text x="144" y="161" text-anchor="middle" class="sub">clear of waves</text>
   <!-- Small abspos badge in padding-box corner -->
-  <rect x="444" y="112" width="40" height="15" rx="3" fill="#0284c7"/>
-  <text x="464" y="123" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:600">abspos</text>
+  <rect x="168" y="116" width="40" height="15" rx="3" fill="#0284c7"/>
+  <text x="188" y="127" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:600">abspos</text>
 
-  <text x="420" y="224" text-anchor="middle" class="tiny">half-border-box = half stroke (1px inset)</text>
-  <text x="420" y="240" text-anchor="middle" class="tiny">border-width stays the painted stroke width</text>
+  <text x="144" y="224" text-anchor="middle" class="tiny">border-width (20px) sets layout band</text>
+  <text x="144" y="240" text-anchor="middle" class="tiny">border-stroke-width (2px) sets stroke</text>
 
-  <!-- Panel 3: Speech bubble with border-shape-bounds -->
-  <rect x="568" y="16" width="256" height="243" rx="8" class="card"/>
-  <text x="696" y="38" text-anchor="middle" class="title">3. Protruding tail</text>
-  <text x="696" y="54" text-anchor="middle" class="code">border-area-width: border-shape-bounds</text>
+  <!-- Panel 2: Speech bubble with enclose-border-shape + border-stroke-width -->
+  <rect x="292" y="16" width="256" height="243" rx="8" class="card"/>
+  <text x="420" y="38" text-anchor="middle" class="title">2. Protruding tail (stroked)</text>
+  <text x="420" y="54" text-anchor="middle" class="code">border-width: enclose-border-shape</text>
+  <text x="420" y="68" text-anchor="middle" class="code">border-stroke-width: 2px</text>
 
-  <!-- Expanded border-box enclosing tail (y=88 to y=206) -->
-  <rect x="610" y="86" width="172" height="118" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <!-- Speech bubble shape resolved against padding-box (614,90 164x82) with tail down to y=202 -->
-  <path d="M 614 90 H 778 V 172 H 712 L 696 202 L 680 172 H 614 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="miter"/>
+  <!-- Expanded border-box enclosing tail (y=86 to y=204) -->
+  <rect x="334" y="86" width="172" height="118" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Speech bubble shape with tail down to y=202 -->
+  <path d="M 338 90 H 502 V 172 H 436 L 420 202 L 404 172 H 338 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="miter"/>
   <!-- Padding-box on bubble body -->
-  <rect x="615.5" y="91.5" width="161" height="79" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="696" y="135" text-anchor="middle" class="sub">padding-box (body)</text>
+  <rect x="339.5" y="91.5" width="161" height="79" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="420" y="135" text-anchor="middle" class="sub">padding-box (body)</text>
 
   <!-- Tail height bracket -->
-  <line x1="788" y1="172" x2="788" y2="204" stroke="#15803d" stroke-width="1.5"/>
-  <line x1="784" y1="172" x2="792" y2="172" stroke="#15803d" stroke-width="1.5"/>
-  <line x1="784" y1="204" x2="792" y2="204" stroke="#15803d" stroke-width="1.5"/>
-  <text x="795" y="191" class="tiny" style="fill:#15803d;font-weight:700">tail</text>
+  <line x1="512" y1="172" x2="512" y2="204" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="508" y1="172" x2="516" y2="172" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="508" y1="204" x2="516" y2="204" stroke="#15803d" stroke-width="1.5"/>
+  <text x="519" y="191" class="tiny" style="fill:#15803d;font-weight:700">tail</text>
 
-  <line x1="586" y1="222" x2="598" y2="222" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="604" y="226" class="tiny">expanded border-box encloses tail</text>
-  <text x="696" y="242" text-anchor="middle" class="tiny">resolves assuming from-border (no cycle)</text>
+  <line x1="312" y1="222" x2="324" y2="222" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="330" y="226" class="tiny">expanded border-box encloses stroke + tail</text>
+  <text x="420" y="242" text-anchor="middle" class="tiny">resolves using unexpanded box (no cycle)</text>
+
+  <!-- Panel 3: Borderless shape with enclose-border-shape -->
+  <rect x="568" y="16" width="256" height="243" rx="8" class="card"/>
+  <text x="696" y="38" text-anchor="middle" class="title">3. Borderless shape</text>
+  <text x="696" y="54" text-anchor="middle" class="code">border-style: none</text>
+  <text x="696" y="68" text-anchor="middle" class="code">border-width: enclose-border-shape</text>
+
+  <!-- Expanded border-box enclosing borderless tail -->
+  <rect x="610" y="88" width="172" height="114" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Filled borderless speech bubble (no stroke) -->
+  <path d="M 612 90 H 780 V 172 H 712 L 696 200 L 680 172 H 612 Z" fill="#38bdf8" fill-opacity="0.55"/>
+  <!-- Padding-box on bubble body -->
+  <rect x="612" y="90" width="168" height="82" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="696" y="135" text-anchor="middle" class="sub" style="fill:#0f172a">padding-box (body)</text>
+
+  <text x="696" y="224" text-anchor="middle" class="tiny">border-style: none does not cancel shape</text>
+  <text x="696" y="240" text-anchor="middle" class="tiny">border-box still encloses tail (stroke = 0)</text>
 
 </svg>

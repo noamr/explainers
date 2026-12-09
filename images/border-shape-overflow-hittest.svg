@@ -12,9 +12,9 @@
   </style>
 
 
-  <!-- Left Panel: Default (from-border) -->
+  <!-- Left Panel: Default (explicit border-width) -->
   <rect x="16" y="16" width="394" height="228" rx="8" class="card"/>
-  <text x="213" y="38" text-anchor="middle" class="title">Default: border-area-width: from-border</text>
+  <text x="213" y="38" text-anchor="middle" class="title">Default: border-width: 2px</text>
   <text x="213" y="54" text-anchor="middle" class="sub">Protruding parts are ink overflow only</text>
 
   <!-- Next sibling (overlapped!) -->
@@ -44,9 +44,9 @@
 
   <text x="318" y="84" class="tiny" style="fill:#475569">border-box</text>
 
-  <!-- Right Panel: With border-area-width -->
+  <!-- Right Panel: With border-width: enclose-border-shape -->
   <rect x="430" y="16" width="394" height="228" rx="8" class="card"/>
-  <text x="627" y="38" text-anchor="middle" class="title">Opt-in: border-area-width: border-shape-bounds</text>
+  <text x="627" y="38" text-anchor="middle" class="title">Opt-in: border-width: enclose-border-shape</text>
   <text x="627" y="54" text-anchor="middle" class="sub">Tail lives inside border-box (layout + hit-testing)</text>
 
   <!-- Expanded border-box -->
