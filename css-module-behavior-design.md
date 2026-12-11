@@ -30,8 +30,9 @@ Builds on [CSS Values 5 `<url-modifier>`](https://drafts.csswg.org/css-values-5/
 @import url("https://cdn.example/print.css" module integrity("sha384-...")) print;
 ```
 
-- Classic stylesheets can use `@import url("..." module)`. Inside CSS modules, classic `@import` stays disallowed as today—only `@import url("..." module)` works.
-- Unlike JS, `@import "foo.css"` is already valid classic CSS with different semantics (relative URL vs. bare specifier). Requiring `module` means a `.css` file never changes meaning based on how it was loaded. *(Existing property-level `url()` in CSS modules stays classic unless opted in.)*
+- **Classic → module, never module → classic:** Classic stylesheets can opt into importing modules via `@import url("..." module)` (mirroring dynamic `import()` from a classic JS script). Inside CSS modules, classic `@import` stays disallowed as today—just as JS modules cannot import classic scripts, a CSS module graph needs uniform guarantees (resolved up front in the module map, CORS/origin-clean, and deduplicated as shared constructed `CSSStyleSheet`s rather than async, `no-cors`, 1:1 classic sheets).
+- **Explicit `module`, never implicit:** Unlike JS, `@import "foo.css"` is already valid classic CSS with different semantics (relative URL vs. bare specifier, ignoring vs. respecting import maps). Requiring `module` means a `.css` file never changes meaning based on how it was loaded, and avoids silently converting currently-ignored `@import` rules inside CSS modules into module imports. *(Existing property-level `url()` in CSS modules stays classic unless opted in.)*
+- **Progressive fallback:** Unknown `<url-modifier>`s invalidate the declaration ([w3c/csswg-drafts#14056](https://github.com/w3c/csswg-drafts/issues/14056)), allowing `url("..." module)` to fail closed and fall back cleanly in older browsers.
 
 ---
 
