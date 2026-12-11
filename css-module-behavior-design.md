@@ -116,6 +116,17 @@ For `srcset` / `imagesrcset`, an `import` (or `module`) descriptor in the micros
 
 ---
 
+## 5. Inline stylesheets and named exports (`@sheet`)
+
+Both inline stylesheets and [`@sheet`](https://github.com/w3c/csswg-drafts/issues/11509) are orthogonal to the base `import` / `module` syntax, but compose cleanly with it:
+
+- **Inline stylesheets:** Declarative inline modules (e.g., `<style type="css-module" specifier="resets">` from [whatwg/html#10673](https://github.com/whatwg/html/issues/10673)) populate the module map and plug straight into the same surfaces—`<link rel="stylesheet" import="resets">`, `@import url("resets" module)`, and JS `import`—including across shadow roots. Document-local fragment directives (e.g., `#:~:inline(#resets)` or shadow-piercing paths) are a separate question of how inline sources are *addressed* rather than how modules are imported.
+- **Named exports (`@sheet`):** JS can select a named export (`import { buttons } from "sheets" with { type: "css" }`), whereas HTML `import="..."` and CSS `url("..." module)` import the default export. If HTML and CSS later need to select a named export, two directions fit this model:
+  - **Modifier / attribute:** e.g., a CSS `<url-modifier>` (`url("design-system/sheets" module export(buttons))`) and matching HTML attribute, keeping bare specifiers and import-map lookups unchanged.
+  - **Fragment directive:** e.g., `sheets.css#:~:export(buttons)`, which works anywhere a URL string fits (including import-map values), though using it directly on bare specifiers (`"design-system/sheets#:~:export(buttons)"`) would require specifier parsing to handle directives.
+
+---
+
 ## Alternatives considered
 
 Broadly, module-ness can either be encoded **inside the URL** (like a protocol or fragment) or expressed **beside the URL as a modifier** (like CORS or `integrity`). The tradeoffs below point to the modifier approach being more feasible and suitable:
